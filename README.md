@@ -75,3 +75,4 @@ If you want, the next upgrade I can do is:
 - subject folders and favorites
 - share links or public notes mode
 # StudyVault
+# studyvaultz
