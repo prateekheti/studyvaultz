@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyVault</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">StudyVault</p>
+        <h1>Quiet workspace for serious exam preparation.</h1>
+        <p>Give each learner a simple login, a private file library, and a calmer place to return to every day.</p>
+      </div>
+      <div class="hero-side">
+        <button class="theme-toggle" id="themeToggle" type="button">Switch theme</button>
+        <div class="hero-cards">
+          <div class="hero-card">
+            <strong id="heroFileCount">0</strong>
+            <span>Saved Files</span>
+          </div>
+          <div class="hero-card">
+            <strong>Private</strong>
+            <span>User Library</span>
+          </div>
+          <div class="hero-card">
+            <strong>Always</strong>
+            <span>Available After Logout</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel auth-panel" id="authPanel">
+        <div class="panel-heading">
+          <h2>Welcome</h2>
+          <p>Create an account or sign in to manage study files that stay saved on Netlify, not in browser cache.</p>
+        </div>
+
+        <div class="tab-row">
+          <button class="tab-button is-active" data-tab="login" type="button">Login</button>
+          <button class="tab-button" data-tab="signup" type="button">Sign Up</button>
+        </div>
+
+        <form class="stack tab-panel is-active" id="loginForm">
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="student@example.com" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Enter password" required>
+          </label>
+          <button class="primary-button" type="submit">Login</button>
+        </form>
+
+        <form class="stack tab-panel" id="signupForm">
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="student@example.com" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Create password" minlength="8" required>
+          </label>
+          <button class="primary-button secondary-tone" type="submit">Create Account</button>
+        </form>
+
+        <p class="hint-text">If email confirmation is enabled in Netlify Identity, users may need to confirm their email before first login.</p>
+      </section>
+
+      <section class="panel workspace-panel is-hidden" id="workspacePanel">
+        <div class="workspace-top">
+          <div class="panel-heading">
+            <h2>Your Library</h2>
+            <p id="userSummary">Loading account...</p>
+          </div>
+          <button class="ghost-button" id="logoutButton" type="button">Logout</button>
+        </div>
+
+        <form class="stack upload-form" id="uploadForm">
+          <div class="grid-two">
+            <label>
+              <span>Title</span>
+              <input type="text" name="title" placeholder="Indian Polity Revision Notes" required>
+            </label>
+            <label>
+              <span>Subject</span>
+              <input type="text" name="subject" placeholder="Polity" required>
+            </label>
+          </div>
+          <div class="grid-two">
+            <label>
+              <span>Exam Type</span>
+              <input type="text" name="examType" placeholder="UPSC / SSC / Railway" required>
+            </label>
+            <label>
+              <span>Tags</span>
+              <input type="text" name="tags" placeholder="revision, constitution, mcq">
+            </label>
+          </div>
+          <label>
+            <span>Notes</span>
+            <textarea name="notes" rows="3" placeholder="Optional short note"></textarea>
+          </label>
+          <label class="file-picker">
+            <span>Select File</span>
+            <input type="file" name="studyFile" required>
+          </label>
+          <p class="hint-text">For this Netlify version, keep each upload under 4 MB to stay inside function request limits.</p>
+          <button class="primary-button" type="submit">Upload File</button>
+        </form>
+
+        <div class="library-tools">
+          <label class="search-field">
+            <span>Search</span>
+            <input type="text" id="searchInput" placeholder="Search title, subject, exam type, tags, notes">
+          </label>
+        </div>
+
+        <div class="empty-state is-hidden" id="emptyState">
+          <h3>No files saved yet</h3>
+          <p>Upload the first study file to start a calmer workflow.</p>
+        </div>
+
+        <div class="file-grid" id="fileGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast is-hidden" id="toast"></div>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
