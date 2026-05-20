@@ -76,3 +76,4 @@ If you want, the next upgrade I can do is:
 - share links or public notes mode
 # StudyVault
 # studyvaultz
+# studyvaultz
